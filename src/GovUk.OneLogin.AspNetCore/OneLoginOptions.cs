@@ -257,8 +257,16 @@ public class OneLoginOptions
             });
         }
 
-        _coreIdentityHelper ??= ActivatorUtilities.CreateInstance<CoreIdentityHelper>(context.HttpContext.RequestServices, this);
-        await _coreIdentityHelper.EnsureDidDocument();
+        if (IncludesCoreIdentityClaim)
+        {
+            // Use the long-lived Backchannel HttpClient owned by the OpenIdConnectOptions;
+            // a HttpClient resolved from request services is disposed at the end of the request.
+            _coreIdentityHelper ??= ActivatorUtilities.CreateInstance<CoreIdentityHelper>(
+                context.HttpContext.RequestServices,
+                OpenIdConnectOptions.Backchannel,
+                this);
+            await _coreIdentityHelper.EnsureDidDocument();
+        }
     }
 
     private string CreateJwt(IDictionary<string, object> claims, Action<JsonWebTokenHandler>? configureHandler = null)

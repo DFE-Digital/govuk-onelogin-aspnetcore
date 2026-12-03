@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Fix `ObjectDisposedException` (logged as "Failed to refresh DID document.") when refreshing the DID document. The DID document is now fetched using the long-lived `OpenIdConnectOptions.Backchannel` `HttpClient` and is only fetched when the `coreIdentity` claim is requested.
+
 ## 0.4.3
 
 Increase `NonceLifetime` to one hour (from 15 minutes) to align with `RemoteAuthenticationTimeout`.

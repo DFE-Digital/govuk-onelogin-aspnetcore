@@ -7,7 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace GovUk.OneLogin.AspNetCore;
 
-internal sealed class CoreIdentityHelper : IDisposable
+internal sealed class CoreIdentityHelper
 {
     private readonly HttpClient _httpClient;
     private readonly OneLoginOptions _options;
@@ -32,8 +32,6 @@ internal sealed class CoreIdentityHelper : IDisposable
             MapInboundClaims = false
         };
     }
-
-    public void Dispose() => _httpClient.Dispose();
 
     internal ClaimsPrincipal ValidateCoreIdentity(string coreIdentityJwt)
     {
