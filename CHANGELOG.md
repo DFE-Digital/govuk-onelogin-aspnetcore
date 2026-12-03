@@ -4,6 +4,8 @@
 
 Target .NET 10 and .NET 11; drop support for .NET 6 and .NET 8.
 
+Packages are now built deterministically with Source Link, and symbol packages (`.snupkg`) are published to NuGet.org alongside the main package.
+
 ## 0.4.4
 
 Fix `ObjectDisposedException` (logged as "Failed to refresh DID document.") when refreshing the DID document. The DID document is now fetched using the long-lived `OpenIdConnectOptions.Backchannel` `HttpClient` and is only fetched when the `coreIdentity` claim is requested.
